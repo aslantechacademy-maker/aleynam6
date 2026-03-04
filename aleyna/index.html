@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Aleynam 💕</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;700&family=Nunito:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        /*──────────── RESET & VARIABLES ────────────*/
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --p1: #ff2d78;
+            --p2: #e91e8c;
+            --p3: #c2185b;
+            --g1: #6a0572;
+            --g2: #1a001a;
+            --soft: #ffe0f0;
+            --cream: #fff8fc;
+            --glass: rgba(255, 255, 255, .06);
+            --border: rgba(255, 110, 180, .2);
+            --shadow: rgba(233, 30, 140, .35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(160deg, #0d0014 0%, #2a0028 35%, #1a0040 70%, #0d0014 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        /*──────────── CANVAS ────────────*/
+        #cvs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        /*──────────── NAV ────────────*/
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(8px, 2vw, 36px);
+            padding: 10px 12px;
+            background: linear-gradient(to bottom, rgba(13, 0, 20, .92), transparent);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 110, 180, .1);
+        }
+
+        nav a {
+            color: rgba(255, 179, 217, .7);
+            font-size: clamp(10px, 1.4vw, 13px);
+            text-decoration: none;
+            letter-spacing: clamp(0px, 1vw, 2px);
+            text-transform: uppercase;
+            transition: color .3s;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: #ff6eb4
+        }
+
+        /*──────────── SECTIONS ────────────*/
+        section {
+            position: relative;
+            z-index: 1
+        }
+
+        /*──────────── HERO ────────────*/
+        #hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: min(700px, 95vw);
+            height: min(700px, 95vw);
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(233, 30, 140, .22) 0%, transparent 68%);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .7
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1
+            }
+        }
+
+        .hero-tag {
+            font-size: clamp(13px, 2vw, 16px);
+            letter-spacing: 4px;
+            color: rgba(255, 179, 217, .75);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            animation: fadeDown .9s both;
+        }
+
+        .hero-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(70px, 16vw, 160px);
+            font-weight: 700;
+            line-height: .9;
+            background: linear-gradient(130deg, #ffb3d9 0%, #fff 40%, #ff6eb4 70%, #ffb3d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(255, 110, 180, .5));
+            animation: fadeDown 1.1s .1s both;
+        }
+
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 3vw, 26px);
+            font-style: italic;
+            color: rgba(255, 179, 217, .8);
+            margin-top: 18px;
+            letter-spacing: 1px;
+            animation: fadeUp 1.1s .2s both;
+        }
+
+        .hero-date {
+            font-size: 12px;
+            color: rgba(255, 179, 217, .4);
+            letter-spacing: 3px;
+            margin-top: 12px;
+            text-transform: uppercase;
+            animation: fadeUp 1.1s .35s both;
+        }
+
+        .hero-hearts {
+            display: flex;
+            gap: 10px;
+            margin-top: 32px;
+            animation: fadeUp 1.1s .45s both;
+        }
+
+        .hero-hearts span {
+            font-size: clamp(22px, 3.5vw, 32px);
+            animation: floatY 2.8s ease-in-out infinite
+        }
+
+        .hero-hearts span:nth-child(2) {
+            animation-delay: .3s
+        }
+
+        .hero-hearts span:nth-child(3) {
+            animation-delay: .6s
+        }
+
+        .hero-hearts span:nth-child(4) {
+            animation-delay: .9s
+        }
+
+        .hero-hearts span:nth-child(5) {
+            animation-delay: 1.2s
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 179, 217, .4);
+            font-size: 11px;
+            letter-spacing: 2px;
+            animation: fadeUp 1.1s .6s both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255, 110, 180, .5), transparent);
+            animation: scrollLine 1.8s ease-in-out infinite
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top
+            }
+
+            51% {
+                transform-origin: bottom
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom
+            }
+        }
+
+        /*──────────── DIVIDER ────────────*/
+        .divider {
+            text-align: center;
+            padding: 10px 0;
+            font-size: clamp(18px, 3vw, 26px);
+            letter-spacing: clamp(6px, 1.5vw, 14px);
+            opacity: .6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /*──────────── SECTION HEADER ────────────*/
+        .sec-head {
+            text-align: center;
+            padding: 70px 20px 50px;
+            position: relative;
+            z-index: 1
+        }
+
+        .sec-sup {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 179, 217, .5);
+            margin-bottom: 14px
+        }
+
+        .sec-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(36px, 7vw, 68px);
+            font-weight: 700;
+            background: linear-gradient(130deg, #ffb3d9, #fff, #ff6eb4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /*──────────── PHOTO GALLERY ────────────*/
+        #photos {
+            padding: 0 clamp(16px, 4vw, 60px) 80px
+        }
+
+        .gallery-intro {
+            text-align: center;
+            max-width: 550px;
+            margin: 0 auto 50px;
+            color: rgba(255, 179, 217, .6);
+            font-size: clamp(13px, 2vw, 15px);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Masonry-style grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: clamp(8px, 1.5vw, 18px);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* big feature card */
+        .g-card {
+            position: relative;
+            border-radius: clamp(12px, 1.5vw, 20px);
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            transition: transform .4s cubic-bezier(.23, 1, .32, 1), box-shadow .4s;
+            cursor: pointer;
+        }
+
+        .g-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 24px 60px var(--shadow)
+        }
+
+        /* ── height buckets ── */
+        .g-card.featured {
+            height: clamp(420px, 55vw, 680px)
+        }
+
+        .g-card.tall {
+            height: clamp(340px, 45vw, 580px)
+        }
+
+        .g-card.short {
+            height: clamp(240px, 30vw, 380px)
+        }
+
+        .g-card:not(.featured):not(.tall):not(.short) {
+            height: clamp(260px, 33vw, 420px)
+        }
+
+        /* image: absolutely fill the card */
+        .g-card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .5s;
+            display: block;
+        }
+
+        .g-card:hover .g-card-img {
+            transform: scale(1.07)
+        }
+
+        .g-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(60, 0, 40, .88) 0%, rgba(60, 0, 40, .15) 55%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: clamp(12px, 2vw, 24px);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .4s ease, transform .4s ease;
+            z-index: 2;
+        }
+
+        /* desktop hover */
+        .g-card:hover .g-card-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* mobil: scroll'da görünür alana girince otomatik açılır */
+        @media (hover: none) {
+            .g-card.in-view .g-card-overlay {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .g-card-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(16px, 2.5vw, 24px);
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+        }
+
+        .g-card-date {
+            font-size: 11px;
+            color: rgba(255, 179, 217, .7);
+            letter-spacing: 2px;
+            margin-top: 4px
+        }
+
+        /* placeholder: fill card when no img */
+        .g-ph {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: rgba(255, 179, 217, .35);
+            font-size: 13px;
+            padding: 20px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .g-ph .ph-icon {
+            font-size: clamp(32px, 5vw, 48px);
+            opacity: .5
+        }
+
+        .g-ph code {
+            font-size: 10px;
+            font-family: monospace;
+            background: rgba(255, 110, 180, .1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: rgba(255, 179, 217, .6);
+            word-break: break-all
+        }
+
+        /* layout */
+        .g-card.span2 {
+            grid-column: span 2
+        }
+
+        @media(max-width:700px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .g-card.span2 {
+                grid-column: span 2
+            }
+
+            .g-card.featured {
+                height: 300px
+            }
+
+            .g-card.tall {
+                height: 260px
+            }
+
+            .g-card.short {
+                height: 210px
+            }
+
+            .g-card:not(.featured):not(.tall):not(.short) {
+                height: 230px
+            }
+        }
+
+        @media(max-width:420px) {
+            .gallery-grid {
+                grid-template-columns: 1fr
+            }
+
+            .g-card.span2 {
+                grid-column: span 1
+            }
+
+            .g-card.featured {
+                height: 220px
+            }
+        }
+
+        /*──────────── LOVE LETTER ────────────*/
+        #letter {
+            padding: 0 clamp(16px, 4vw, 40px) 80px
+        }
+
+        .letter-wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: clamp(20px, 3vw, 36px);
+            padding: clamp(30px, 6vw, 70px);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 110, 180, .3), transparent 50%, rgba(255, 45, 120, .2));
+            pointer-events: none;
+        }
+
+        .letter-icon {
+            font-size: clamp(36px, 6vw, 60px);
+            margin-bottom: 24px;
+            display: block;
+            text-align: center;
+            animation: floatY 3s ease-in-out infinite
+        }
+
+        .letter-greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(22px, 4vw, 36px);
+            color: #ff6eb4;
+            margin-bottom: 24px
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(15px, 2.2vw, 21px);
+            line-height: 2;
+            color: rgba(255, 235, 245, .85);
+            font-weight: 300;
+        }
+
+        .letter-body .hl {
+            color: #ff6eb4;
+            font-style: italic;
+            font-weight: 400
+        }
+
+        .letter-sig {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(22px, 4vw, 36px);
+            color: #ff6eb4;
+            margin-top: 36px;
+            text-align: right
+        }
+
+        /* ——— wavy line ——— */
+        .letter-line {
+            width: 100%;
+            height: 2px;
+            margin: 28px 0;
+            background: linear-gradient(to right, transparent, rgba(255, 110, 180, .4), transparent);
+            border-radius: 2px;
+        }
+
+        /*──────────── WHY I LOVE YOU ────────────*/
+        #why {
+            padding: 0 clamp(16px, 4vw, 60px) 80px
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: clamp(12px, 2vw, 24px);
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: clamp(14px, 2vw, 24px);
+            padding: clamp(22px, 3vw, 36px);
+            backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 50px var(--shadow)
+        }
+
+        .why-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 110, 180, .07), transparent);
+            pointer-events: none;
+        }
+
+        .why-num {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(52px, 8vw, 80px);
+            font-weight: 700;
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: linear-gradient(135deg, rgba(255, 110, 180, .15), transparent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .why-icon {
+            font-size: clamp(26px, 4vw, 38px);
+            margin-bottom: 14px;
+            display: block
+        }
+
+        .why-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(17px, 2.5vw, 22px);
+            font-weight: 600;
+            color: #ffb3d9;
+            margin-bottom: 10px;
+        }
+
+        .why-desc {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: rgba(255, 200, 220, .6);
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        /*──────────── TIMELINE ────────────*/
+        #memories {
+            padding: 0 clamp(16px, 4vw, 40px) 80px
+        }
+
+        .timeline {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 0 20px
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: clamp(16px, 4vw, 28px);
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 110, 180, .4), rgba(255, 110, 180, .15), transparent);
+        }
+
+        .tl-item {
+            display: flex;
+            gap: clamp(20px, 4vw, 44px);
+            align-items: flex-start;
+            padding: clamp(20px, 3vw, 36px) 0;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity .6s, transform .6s;
+        }
+
+        .tl-item.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .tl-dot {
+            flex-shrink: 0;
+            width: clamp(30px, 5vw, 48px);
+            height: clamp(30px, 5vw, 48px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--p1), var(--p3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px, 2vw, 20px);
+            box-shadow: 0 0 24px rgba(233, 30, 140, .5);
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .tl-body {
+            flex: 1
+        }
+
+        .tl-date {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 179, 217, .5);
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .tl-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(17px, 2.8vw, 24px);
+            color: #ffb3d9;
+            margin-bottom: 8px;
+            font-weight: 600
+        }
+
+        .tl-text {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: rgba(255, 200, 220, .6);
+            line-height: 1.7;
+            font-weight: 300
+        }
+
+        /*──────────── QUOTES SLIDER ────────────*/
+        #quotes {
+            padding: 0 20px 80px;
+            text-align: center
+        }
+
+        .quote-track {
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            min-height: clamp(160px, 20vw, 220px);
+            overflow: hidden;
+        }
+
+        .quote-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity .8s, transform .8s;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .quote-slide.active {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        .quote-mark {
+            font-family: 'Dancing Script', cursive;
+            font-size: 80px;
+            color: rgba(255, 110, 180, .15);
+            line-height: .5;
+            margin-bottom: 16px
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(17px, 3vw, 26px);
+            font-style: italic;
+            color: rgba(255, 235, 245, .85);
+            line-height: 1.7;
+        }
+
+        .quote-author {
+            margin-top: 16px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: rgba(255, 179, 217, .45);
+            text-transform: uppercase
+        }
+
+        .quote-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 36px
+        }
+
+        .qdot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 110, 180, .3);
+            cursor: pointer;
+            transition: all .3s;
+            border: none;
+            padding: 0;
+        }
+
+        .qdot.on {
+            background: #ff6eb4;
+            transform: scale(1.4)
+        }
+
+
+
+        /*──────────── FOOTER ────────────*/
+        footer {
+            text-align: center;
+            padding: clamp(50px, 8vw, 90px) 20px clamp(40px, 6vw, 60px);
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 110, 180, .1);
+        }
+
+        .footer-heart {
+            font-size: clamp(44px, 7vw, 72px);
+            animation: heartbeat 1.4s ease-in-out infinite;
+            display: block;
+            margin-bottom: 20px
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            14% {
+                transform: scale(1.2)
+            }
+
+            28% {
+                transform: scale(1)
+            }
+
+            42% {
+                transform: scale(1.12)
+            }
+
+            70% {
+                transform: scale(1)
+            }
+        }
+
+        .footer-msg {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(24px, 5vw, 48px);
+            background: linear-gradient(130deg, #ffb3d9, #fff, #ff6eb4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .footer-sig {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(14px, 2vw, 19px);
+            color: rgba(255, 179, 217, .5);
+            font-style: italic
+        }
+
+        .footer-flowers {
+            font-size: clamp(18px, 3vw, 28px);
+            letter-spacing: clamp(6px, 1.5vw, 14px);
+            margin-top: 24px;
+            opacity: .6
+        }
+
+        /*──────────── SCROLL REVEAL (global) ────────────*/
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        /*──────────── KEYFRAMES ────────────*/
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        /*──────────── RESPONSIVE UTILS ────────────*/
+        @media(max-width:520px) {
+            nav {
+                gap: 10px
+            }
+
+            nav a {
+                font-size: 10px;
+                letter-spacing: 1px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="cvs"></canvas>
+
+    <!--═══════ NAV ═══════-->
+    <nav>
+        <a href="#hero">Başlangıç</a>
+        <a href="#photos">Anılarımız</a>
+        <a href="#letter">Mektup</a>
+        <a href="#why">Neden mi Sen</a>
+        <a href="#memories">Hatıralar</a>
+    </nav>
+
+    <!--═══════ HERO ═══════-->
+    <section id="hero">
+        <div class="hero-glow"></div>
+        <p class="hero-tag">🌸 Günaydın, canım 🌸</p>
+        <h1 class="hero-name">AŞKIMM</h1>
+        <p class="hero-sub">Her sabah seni düşünerek gözlerimi açıyorum…</p>
+        <p class="hero-date" id="heroDate"></p>
+        <div class="hero-hearts">
+            <span>💗</span><span>🌹</span><span>💕</span><span>🌷</span><span>💖</span>
+        </div>
+        <div class="scroll-cue">
+            <span>aşağı kaydır</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!--═══════ DIVIDER ═══════-->
+    <div class="divider">🌸 ꩜ 🌸 ꩜ 🌸</div>
+
+    <!--═══════ PHOTOS ═══════-->
+    <section id="photos">
+        <div class="sec-head reveal">
+            <p class="sec-sup">📸 Binlerce olacak anımızdan birkaçı</p>
+            <h2 class="sec-title">Bizim Anılarımız</h2>
+        </div>
+        <p class="gallery-intro reveal">
+            Her fotoğraf bir hikâye, her an kalbimde sonsuza kadar…
+        </p>
+
+        <!-- ══ GRID ══ -->
+        <div class="gallery-grid">
+
+            <!-- 1 -->
+            <div class="g-card featured tall reveal" style="grid-row:span 2">
+                <img class="g-card-img" src="1.jpeg" alt="Anı 1" onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">İlk buluşmamız 💕</div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="g-card short reveal">
+                <img class="g-card-img" src="2.jpeg" alt="Anı 2" onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Seninle her yer güzel 🌹</div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="g-card short reveal">
+                <img class="g-card-img" src="WhatsApp Image 2026-03-04 at 10.36.08 (2).jpeg" alt="Anı 3"
+                    onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">En sevdiğim gülüşün 💖</div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="g-card span2 short reveal">
+                <img class="g-card-img" src="WhatsApp Image 2026-03-04 at 10.36.09 (5).jpeg" alt="Anı 4"
+                    onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Beraber her yerde 🌷</div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="g-card reveal">
+                <img class="g-card-img" src="4.jpeg" alt="Anı 5" onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Seninle olmak ✨</div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="g-card reveal">
+                <img class="g-card-img" src="WhatsApp Image 2026-03-04 at 10.36.09 (1).jpeg" alt="Anı 6"
+                    onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Sonsuz sevgimle 💝</div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="g-card reveal">
+                <img class="g-card-img" src="WhatsApp Image 2026-03-04 at 10.36.09 (4).jpeg" alt="Anı 7"
+                    onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Her daim seninle 🌺</div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="g-card span2 tall reveal">
+                <img class="g-card-img" src="22.jpeg" alt="Anı 8" onerror="this.style.display='none'" />
+                <div class="g-card-overlay">
+                    <div class="g-card-caption">Sen benim dünyamsın 🎀</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--═══════ DIVIDER ═══════-->
+    <div class="divider">💐 ❦ 💐 ❦ 💐</div>
+
+    <!--═══════ LOVE LETTER ═══════-->
+    <section id="letter">
+        <div class="sec-head reveal">
+            <p class="sec-sup">💌 Kalbimden</p>
+            <h2 class="sec-title">Sana Özel Mektup</h2>
+        </div>
+        <div class="letter-wrap reveal">
+            <span class="letter-icon">💌</span>
+            <p class="letter-greeting">Hayatımmm Aleyna'mmmm,</p>
+            <div class="letter-line"></div>
+            <p class="letter-body">
+                Bu satırları yazarken gözlerimde seni, kalbimde sıcaklığını hissediyorum.
+                Seninle geçirdiğim her an, hayatımın en güzel sayfalarını oluşturuyor.<br /><br />
+
+                <span class="hl">Sabahları</span> gözlerini açtığında bunu görüp gülümsemeni hayal ettim.
+                O gülüşün — benim için dünyanın en güzel şeyi. İster yorgun ol, ister dağınık,
+                sen her hâlinle <span class="hl">inanılmaz güzelsin</span>.<br /><br />
+
+                Seninle her şey daha anlamlı. Sıradan bir yürüyüş bile, seninle bir maceraya dönüşüyor.
+                Bir bardak çayı bile, seninle içince daha sıcak hissettiriyor sana bayılıyorumm ömrümmm<br /><br />
+
+                Seni sevmek benim için <span class="hl">en doğal şey</span>. Nefes almak kadar kolay,
+                nefes almak kadar vazgeçilmez.<br /><br />
+
+                bütün dünyamın en güzel olan her şeyi
+                hepsi <span class="hl">sadece sana ait</span>. Çünkü sen, her güzelliği hak ediyorsun.
+            </p>
+            <div class="letter-line"></div>
+            <p class="letter-sig">Seni sonsuza kadar seven,<br />Ömerin 💖</p>
+        </div>
+    </section>
+
+    <!--═══════ DIVIDER ═══════-->
+    <div class="divider">🌸 ✿ 🌸 ✿ 🌸</div>
+
+    <!--═══════ WHY I LOVE YOU ═══════-->
+    <section id="why">
+        <div class="sec-head reveal">
+            <p class="sec-sup">💗 Sonsuz bir liste</p>
+            <h2 class="sec-title">Neden mi Sen hayatım</h2>
+        </div>
+        <div class="why-grid">
+
+            <div class="why-card reveal">
+                <span class="why-num">01</span>
+                <span class="why-icon">🌹</span>
+                <div class="why-title">Sen Bir Güzellik Harikasısın</div>
+                <p class="why-desc">Gözlerin, saçların, gülüşün… Seninle yan yana olmak kalbimi hızlandırıyor.
+                    Ama en güzel yanın; o güzelliğin içindeki sıcaklık. İkisi bir arada bu dünyada çok nadir bulunur.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <span class="why-num">02</span>
+                <span class="why-icon">✨</span>
+                <div class="why-title">O Bakışın</div>
+                <p class="why-desc">Gözlerinin içine her baktığımda, orada hem çocuksu bir neşe hem de derin bir güç
+                    görüyorum. O bakış bana her şeyin yolunda gideceğini söylüyor. Seni izlemek bana huzur veriyor.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <span class="why-num">03</span>
+                <span class="why-icon">💫</span>
+                <div class="why-title">Karakterin, Kişiliğin</div>
+                <p class="why-desc">Doğal halinde bile büyüleyicisin. Konuşurken, gülerken, sadece yanımda otururken
+                    bile fark ediyorum — sen sıradan biri değilsin. Kendine özgü bir dünyan var ve o dünyaya girmek
+                    büyük bir ayrıcalık.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <span class="why-num">04</span>
+                <span class="why-icon">🌸</span>
+                <div class="why-title">Gülüşün Bir Mucize</div>
+                <p class="why-desc">Güldüğünde her şey duruveriyor sanki. Sadece o ana odaklanıyorum. O ses, o ifade —
+                    benim için dünyada eşi olmayan bir şey. Seninle güldüğüm her an kalbimde saklı.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <span class="why-num">05</span>
+                <span class="why-icon">🔥</span>
+                <div class="why-title">Sen ATEŞ ben BARUT</div>
+                <p class="why-desc">Beraber inandığımızda birbirimizi sevdiğimizde ve tutku duyduğumuzda ortaya çıkan o
+                    enerji buna ilk dudaklarımız şahit oldu — bu beni
+                    büyülüyor. Hem hassas hem mükemmelsin Bu iki şeyin bir arada bulunması nadir ve değerli, tıpkı senin
+                    gibi.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <span class="why-num">06</span>
+                <span class="why-icon">💖</span>
+                <div class="why-title">Sadece Sen Olduğun İçin</div>
+                <p class="why-desc">Tüm bunların ötesinde — seni seven Ömerin Yorulduğunda, neşelendiğinde,
+                    dağıldığında, toplandığında. Her hâlinle sevilmeyi hak ediyorsun. Ve ben bu sevgiyi sana layıkıyla
+                    vericen senii çoook seviyorum hayatımm</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!--═══════ DIVIDER ═══════-->
+    <div class="divider">💖 ꩜ 💖 ꩜ 💖</div>
+
+    <!--═══════ TIMELINE ═══════-->
+    <section id="memories">
+        <div class="sec-head reveal">
+            <p class="sec-sup">⏳ Birlikte yazılan hikâye</p>
+            <h2 class="sec-title">Hatıralar</h2>
+        </div>
+        <div class="timeline">
+
+            <div class="tl-item">
+                <div class="tl-dot">🌟</div>
+                <div class="tl-body">
+                    <div class="tl-date">İLK AN</div>
+                    <div class="tl-title">İlk Kez Görüştüğümüzde</div>
+                    <p class="tl-text">O an sanki her şey durdu. Seni ilk gördüğümde ne hissettiğimi tarif etmek için
+                        kelimeler yetmez. Sadece biliyorum ki, o andan sonra her şey değişti.</p>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">💬</div>
+                <div class="tl-body">
+                    <div class="tl-date">İLK KONUŞMAMIZ</div>
+                    <div class="tl-title">Saatlerce Konuştuk</div>
+                    <p class="tl-text">Seninle ilk uzun sohbetimiz… Zaman nasıl geçti anlamadım bile. Her cumlesinde
+                        daha çok merak ettim seni, daha çok ilgi duydum.</p>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">❤️</div>
+                <div class="tl-body">
+                    <div class="tl-date">ÖZEL B İR AN</div>
+                    <div class="tl-title">Seni Sevdiğimi Anladım</div>
+                    <p class="tl-text">Tam olarak o an oldu aslında. Seni düşünmeden bir şey yapamaz hale geldiğimde
+                        anladım — seninle olmak istiyor, seninle büyümek istiyorum.</p>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot">🌸</div>
+                <div class="tl-body">
+                    <div class="tl-date">HER GÜN</div>
+                    <div class="tl-title">Ve Her Geçen Gün…</div>
+                    <p class="tl-text">Her geçen gün daha çok seviyorum. Bu liste bitmez, çünkü seninle her gün yeni bir
+                        hatıra ekleniyor kalbimde.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--═══════ QUOTES ═══════-->
+    <section id="quotes">
+        <div class="sec-head reveal">
+            <p class="sec-sup">🌷 Kalbimden gelenler</p>
+            <h2 class="sec-title">Sana Dair</h2>
+        </div>
+        <div class="quote-track reveal">
+
+            <div class="quote-slide active">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Sen benim için sadece bir isim değilsin. Her düşüncemde, her hayalimde, her
+                    "keşke" anımda hep senin adın var.</p>
+                <p class="quote-author">— Ömer</p>
+            </div>
+
+            <div class="quote-slide">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Seninle geçen en özel anlarımızı hatırlayıp gülümsüyorum </p>
+                <p class="quote-author">— Ömer</p>
+            </div>
+
+            <div class="quote-slide">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Seni sevmek; gözlerimi açtığımda güne anlam katıyor, gözlerimi kapattığımda yüzünü
+                    hayal ettiriyor.</p>
+                <p class="quote-author">— Ömer</p>
+            </div>
+
+            <div class="quote-slide">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Eğer bütün hayatımı yeniden yaşasaydım, her seferinde seni bulmak için elimden
+                    geleni yapardım.</p>
+                <p class="quote-author">— Ömer</p>
+            </div>
+
+            <div class="quote-slide">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Bazen sana bakıp "bu gerçek mi?" diye soruyorum kendime. Gerçek olması için çok
+                    iyi hissettiriyor çünkü.</p>
+                <p class="quote-author">— Ömer</p>
+            </div>
+
+        </div>
+        <div class="quote-dots" id="qdots"></div>
+    </section>
+
+
+
+    <!--═══════ FOOTER ═══════-->
+    <footer>
+        <span class="footer-heart">💖</span>
+        <p class="footer-msg">Seni Seviyorum, Aleyna</p>
+        <p class="footer-sig">Her sabah, her gün, her zaman — sonsuza kadar. ~ Ömer ~</p>
+        <div class="footer-flowers">🌸 🌷 🌺 💐 🌺 🌷 🌸</div>
+    </footer>
+
+    <script>
+        /* ─── CANVAS PARTICLES ─── */
+        const C = document.getElementById('cvs'), ctx = C.getContext('2d');
+        function resize() { C.width = innerWidth; C.height = innerHeight }
+        resize(); addEventListener('resize', resize);
+        const SYM = ['❤', '🌸', '💕', '✿', '🌷', '💗', '♡', '🌺', '✦', '❋'];
+        class P {
+            constructor() { this.init(true) }
+            init(first) {
+                this.x = Math.random() * C.width;
+                this.y = first ? Math.random() * C.height : -40;
+                this.sym = SYM[Math.floor(Math.random() * SYM.length)];
+                this.size = 12 + Math.random() * 18;
+                this.vy = 0.5 + Math.random() * 0.9;
+                this.vx = (Math.random() - .5) * .5;
+                this.op = 0.25 + Math.random() * 0.45;
+                this.rot = Math.random() * 360;
+                this.rv = (Math.random() - .5) * 1.2;
+            }
+            step() {
+                this.y += this.vy; this.x += this.vx; this.rot += this.rv;
+                if (this.y > C.height + 40) this.init(false);
+            }
+            draw() {
+                ctx.save(); ctx.globalAlpha = this.op;
+                ctx.font = this.size + 'px serif';
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rot * Math.PI / 180);
+                ctx.fillText(this.sym, -this.size / 2, this.size / 2);
+                ctx.restore();
+            }
+        }
+        const parts = Array.from({ length: 60 }, () => new P());
+        (function loop() { ctx.clearRect(0, 0, C.width, C.height); parts.forEach(p => { p.step(); p.draw() }); requestAnimationFrame(loop) })();
+
+        /* ─── DATE ─── */
+        document.getElementById('heroDate').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        /* ─── SCROLL REVEAL ─── */
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
+            });
+        }, { threshold: .12 });
+        document.querySelectorAll('.reveal,.tl-item').forEach(el => obs.observe(el));
+
+        /* ─── MOBİL: fotoğraf kartı scroll'a girince overlay aç ─── */
+        const isTouchDevice = window.matchMedia('(hover: none)').matches;
+        if (isTouchDevice) {
+            const cardObs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('in-view');
+                    } else {
+                        e.target.classList.remove('in-view');
+                    }
+                });
+            }, { threshold: 0.45 });
+            document.querySelectorAll('.g-card').forEach(c => cardObs.observe(c));
+        }
+
+        /* ─── QUOTES SLIDER ─── */
+        const slides = document.querySelectorAll('.quote-slide');
+        const dotsEl = document.getElementById('qdots');
+        let qi = 0;
+        slides.forEach((_, i) => {
+            const b = document.createElement('button');
+            b.className = 'qdot' + (i === 0 ? ' on' : '');
+            b.onclick = () => goQ(i);
+            dotsEl.appendChild(b);
+        });
+        function goQ(n) {
+            slides[qi].classList.remove('active');
+            dotsEl.children[qi].classList.remove('on');
+            qi = n;
+            slides[qi].classList.add('active');
+            dotsEl.children[qi].classList.add('on');
+        }
+        setInterval(() => goQ((qi + 1) % slides.length), 4800);
+
+
+    </script>
+</body>
+
+</html>
